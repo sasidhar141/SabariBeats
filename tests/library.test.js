@@ -28,6 +28,6 @@ test('audio entries have playable assets and waveform data', async () => {
   for (const song of audio) {
     assert.equal(song.verses,undefined);
     assert.equal(song.peaks.length,64);
-    assert.ok((await stat(new URL('..'+song.audio,import.meta.url))).size>100000);
+    assert.ok((await stat(new URL('../'+song.audio,import.meta.url))).size>100000);
   }
 });

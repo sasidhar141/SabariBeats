@@ -47,7 +47,7 @@ function navLink(route,label,ico,active) {
 }
 function header(active) {
  const links=navLink('library','Library','home',active==='library')+navLink('collections','Collections','grid',active==='collections')+navLink('saved','Favorites','bookmark',active==='saved');
- return '<header class="topbar"><div class="top-inner"><a class="brand" href="#library"><img src="/assets/logo.png" alt=""/><span><strong>Sabari Beats</strong><small>DEVOTIONAL LIBRARY</small></span></a><nav class="desktop-nav" aria-label="Main navigation">'+links+'</nav><button class="search-trigger" data-action="search" aria-label="Search bhajans">'+icon('search')+'<span>Search</span><kbd>/</kbd></button></div></header><nav class="bottom-nav" aria-label="Mobile navigation">'+links+'</nav>';
+ return '<header class="topbar"><div class="top-inner"><a class="brand" href="#library"><img src="./assets/logo.png" alt=""/><span><strong>Sabari Beats</strong><small>DEVOTIONAL LIBRARY</small></span></a><nav class="desktop-nav" aria-label="Main navigation">'+links+'</nav><button class="search-trigger" data-action="search" aria-label="Search bhajans">'+icon('search')+'<span>Search</span><kbd>/</kbd></button></div></header><nav class="bottom-nav" aria-label="Mobile navigation">'+links+'</nav>';
 }
 function medallion(cat, extra='') {
  return '<span class="medallion c'+cat.color+' '+extra+'"><span class="medallion-ring">'+icon(cat.icon)+'</span></span>';
@@ -82,7 +82,7 @@ function collectionsPage() {
 const escapeHtml = text => String(text).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function audioViewer(s) {
  const bars=(s.peaks||[]).map(peak=>'<i style="height:'+Math.round(peak*64)+'px"></i>').join('');
- return '<a href="#library" class="back-link">'+icon('left')+' Back to library</a><article class="reader audio-reader"><div class="reader-heading"><img class="audio-cover" src="/assets/logo.png" alt="Sabari Beats devotional artwork"/><p class="eyebrow">DEVOTIONAL AUDIO</p><h1>'+s.title+'</h1><p class="native-title" lang="te">'+s.native+'</p><div class="reader-actions"><button class="outline-btn wide '+(isFav(s.id)?'selected':'')+'" data-fav="'+s.id+'" aria-pressed="'+isFav(s.id)+'">'+icon('bookmark')+' '+(isFav(s.id)?'Saved':'Save')+'</button><button class="outline-btn wide" data-action="share">'+icon('share')+' Share</button></div></div><div class="audio-panel"><div class="waveform" aria-hidden="true">'+bars+'</div><audio controls preload="metadata" src="'+s.audio+'">Your browser does not support audio playback.</audio></div></article>';
+ return '<a href="#library" class="back-link">'+icon('left')+' Back to library</a><article class="reader audio-reader"><div class="reader-heading"><img class="audio-cover" src="./assets/logo.png" alt="Sabari Beats devotional artwork"/><p class="eyebrow">DEVOTIONAL AUDIO</p><h1>'+s.title+'</h1><p class="native-title" lang="te">'+s.native+'</p><div class="reader-actions"><button class="outline-btn wide '+(isFav(s.id)?'selected':'')+'" data-fav="'+s.id+'" aria-pressed="'+isFav(s.id)+'">'+icon('bookmark')+' '+(isFav(s.id)?'Saved':'Save')+'</button><button class="outline-btn wide" data-action="share">'+icon('share')+' Share</button></div></div><div class="audio-panel"><div class="waveform" aria-hidden="true">'+bars+'</div><audio controls preload="metadata" src="'+s.audio+'">Your browser does not support audio playback.</audio></div></article>';
 }
 function viewer(s) {
  if (s.audio) return audioViewer(s);
@@ -112,7 +112,7 @@ function render() {
  } else {
   currentList=songs; content=hero()+collectionsStrip()+librarySection('Bhajan library',songs);
  }
- app.innerHTML=header(active)+'<main class="page">'+content+'</main><footer class="footer"><img src="/assets/logo.png" alt=""/><span>Swamy Saranam Ayyappa</span><small>Made by Sasi D.</small></footer>';
+ app.innerHTML=header(active)+'<main class="page">'+content+'</main><footer class="footer"><img src="./assets/logo.png" alt=""/><span>Swamy Saranam Ayyappa</span><small>Made by Sasi D.</small></footer>';
  const audio=app.querySelector('audio');
  if(audio) {
   audio.setAttribute('aria-label','Play '+(songs.find(s=>s.audio===audio.getAttribute('src'))?.title||'devotional audio'));

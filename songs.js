@@ -6,7 +6,7 @@ export const songs = [
     "native": "హరివరాసనం",
     "tamil": "ஹரிவராசனம்",
     "category": "Audio",
-    "audio": "/assets/harivarasanam.mp3",
+    "audio": "./assets/harivarasanam.mp3",
     "peaks": [
       0.206,
       0.521,
@@ -80,7 +80,7 @@ export const songs = [
     "native": "పడి పాట",
     "tamil": "படி பாடல்",
     "category": "Audio",
-    "audio": "/assets/padi-song.mp3",
+    "audio": "./assets/padi-song.mp3",
     "peaks": [
       0.693,
       0.898,
